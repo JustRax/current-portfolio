@@ -112,6 +112,15 @@
   animation: tech-stack-loop 48s linear infinite;
 }
 
+@keyframes nav-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;

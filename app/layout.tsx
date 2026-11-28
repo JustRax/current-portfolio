@@ -70,10 +70,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <div id="top" />
         <Navbar />
-        <main id="main" tabIndex={-1} className="outline-none">
-          {children}
-        </main>
-        <Footer />
+        <div className="md:pl-72">
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer />
+        </div>
         {siteConfig.features.backToTop ? <BackToTop /> : null}
         {siteConfig.features.customCursor ? <CustomCursor /> : null}
         <JsonLd />

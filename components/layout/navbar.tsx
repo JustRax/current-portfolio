@@ -3,25 +3,63 @@
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
-import { Container } from "@/components/ui/container";
 import { navSections } from "@/config/sections";
 import { siteConfig } from "@/config/site";
 import { useActiveSection } from "@/hooks/use-active-section";
-import { useScrollThreshold } from "@/hooks/use-scroll-threshold";
 import { cn } from "@/utils/cn";
 
 const navIds = navSections.map((section) => section.id);
 
+function NavigationLinks({ active, onSelect }: { active: string | null; onSelect?: () => void }) {
+  return (
+    <nav aria-label="Primary">
+      <ul>
+        {navSections.map((section, index) => (
+          <li key={section.id}>
+            <a
+              href={`#${section.id}`}
+              aria-current={active === section.id ? "location" : undefined}
+              onClick={onSelect}
+              className={cn(
+                "group border-base-300 hover:text-primary flex items-center gap-4 border-t py-4 transition-colors",
+                active === section.id && "text-primary",
+              )}
+            >
+              <span className="text-base-content/55 font-mono text-xs">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="flex-1 text-base font-medium">{section.label}</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="size-5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+              >
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const active = useActiveSection(navIds);
-  const scrolled = useScrollThreshold(8);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Close the mobile menu with Escape and return focus to the menu button.
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
     document.body.style.overflow = "hidden";
 
     function onKeyDown(event: KeyboardEvent) {
@@ -30,106 +68,128 @@ export function Navbar() {
         menuButtonRef.current?.focus();
       }
     }
+
+    function onBreakpointChange(event: MediaQueryListEvent) {
+      if (event.matches) setOpen(false);
+    }
+
     document.addEventListener("keydown", onKeyDown);
+    desktopQuery.addEventListener("change", onBreakpointChange);
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
+      desktopQuery.removeEventListener("change", onBreakpointChange);
     };
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 border-b transition-colors",
-        scrolled
-          ? "border-base-300 bg-base-100/90 backdrop-blur"
-          : "border-base-300/70 bg-base-100/85 backdrop-blur",
-      )}
-    >
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <a href="#top" className="text-sm font-semibold tracking-tight sm:text-base">
-          {siteConfig.name}
-        </a>
-
-        <div className="flex items-center gap-1">
-          <ThemeToggle />
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className="btn btn-ghost btn-square btn-sm"
-            aria-expanded={open}
-            aria-controls="primary-menu"
-            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
-          </button>
+    <>
+      <aside
+        aria-label="Site navigation"
+        className="dithered-surface bg-base-100 border-base-300 fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r md:flex"
+      >
+        <div className="border-base-300 border-b px-6 py-6">
+          <a href="#top" className="text-base font-semibold tracking-tight">
+            {siteConfig.name}
+          </a>
         </div>
-      </Container>
+        <div className="px-6 pt-8">
+          <p className="text-primary font-mono text-xs tracking-[0.18em] uppercase">Navigation</p>
+          <p className="text-base-content/60 mt-2 font-mono text-xs">
+            {String(navSections.length).padStart(2, "0")} sections
+          </p>
+        </div>
+        <div className="mt-5 flex-1 overflow-y-auto px-6">
+          <NavigationLinks active={active} />
+        </div>
+        <div className="border-base-300 flex items-center gap-3 border-t px-6 py-4">
+          <ThemeToggle />
+          <span className="text-base-content/65 text-sm">Appearance</span>
+        </div>
+      </aside>
+
+      <header className="border-base-300 bg-base-100/90 sticky top-0 z-30 border-b backdrop-blur md:hidden">
+        <div className="flex h-16 items-center justify-between gap-4 px-4">
+          <a href="#top" className="text-sm font-semibold tracking-tight">
+            {siteConfig.name}
+          </a>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="btn btn-ghost btn-square btn-sm"
+              aria-expanded={open}
+              aria-controls="mobile-primary-menu"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
+            </button>
+          </div>
+        </div>
+      </header>
 
       {open ? (
         <>
           <button
             type="button"
             aria-label="Close navigation panel"
-            className="fixed inset-x-0 top-16 bottom-0 z-20 cursor-default bg-black/35"
-            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-40 cursor-default bg-black/35 md:hidden"
+            onClick={() => {
+              setOpen(false);
+              menuButtonRef.current?.focus();
+            }}
           />
           <aside
-            id="primary-menu"
-            aria-labelledby="primary-menu-title"
-            className="dithered-surface border-base-300 bg-base-100 fixed inset-y-16 left-0 z-30 w-80 max-w-[calc(100vw-1rem)] overflow-y-auto border-r shadow-xl"
+            id="mobile-primary-menu"
+            aria-label="Navigation menu"
+            className="dithered-surface bg-base-100 border-base-300 fixed inset-y-0 left-0 z-50 flex w-80 max-w-[calc(100vw-3rem)] [animation:nav-drawer-in_180ms_ease-out] flex-col border-r shadow-xl md:hidden"
           >
-            <Container className="relative py-8">
+            <div className="border-base-300 flex items-center justify-between border-b px-5 py-5">
+              <a
+                href="#top"
+                className="text-sm font-semibold tracking-tight"
+                onClick={() => setOpen(false)}
+              >
+                {siteConfig.name}
+              </a>
+              <button
+                type="button"
+                className="btn btn-ghost btn-square btn-sm"
+                aria-label="Close navigation menu"
+                onClick={() => {
+                  setOpen(false);
+                  menuButtonRef.current?.focus();
+                }}
+              >
+                <CloseIcon className="size-5" />
+              </button>
+            </div>
+            <div className="px-5 pt-7">
               <p className="text-primary font-mono text-xs tracking-[0.18em] uppercase">
                 Navigation
               </p>
-              <h2 id="primary-menu-title" className="mt-2 text-2xl font-semibold tracking-tight">
-                Explore the site
-              </h2>
-              <p className="text-base-content/60 mt-1 font-mono text-xs">
+              <p className="text-base-content/60 mt-2 font-mono text-xs">
                 {String(navSections.length).padStart(2, "0")} sections
               </p>
-              <nav aria-label="Primary" className="mt-7">
-                <ul>
-                  {navSections.map((section, index) => (
-                    <li key={section.id}>
-                      <a
-                        href={`#${section.id}`}
-                        aria-current={active === section.id ? "location" : undefined}
-                        onClick={() => setOpen(false)}
-                        className={cn(
-                          "group border-base-300 hover:text-primary flex items-center gap-4 border-t py-4 transition-colors",
-                          active === section.id && "text-primary",
-                        )}
-                      >
-                        <span className="text-base-content/55 font-mono text-xs">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="flex-1 text-lg font-medium">{section.label}</span>
-                        <svg
-                          aria-hidden="true"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          className="size-5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
-                        >
-                          <path
-                            d="M5 12h14m-6-6 6 6-6 6"
-                            stroke="currentColor"
-                            strokeWidth="1.75"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </Container>
+            </div>
+            <div className="mt-5 flex-1 overflow-y-auto px-5">
+              <NavigationLinks
+                active={active}
+                onSelect={() => {
+                  setOpen(false);
+                  menuButtonRef.current?.focus();
+                }}
+              />
+            </div>
+            <div className="border-base-300 flex items-center gap-3 border-t px-5 py-4">
+              <ThemeToggle />
+              <span className="text-base-content/65 text-sm">Appearance</span>
+            </div>
           </aside>
         </>
       ) : null}
-    </header>
+    </>
   );
 }
