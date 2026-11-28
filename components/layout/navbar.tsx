@@ -21,19 +21,33 @@ function NavigationLinks({ active, onSelect }: { active: string | null; onSelect
               aria-current={active === section.id ? "location" : undefined}
               onClick={onSelect}
               className={cn(
-                "group border-base-300 hover:text-primary flex items-center gap-4 border-t py-4 transition-colors",
-                active === section.id && "text-primary",
+                "group border-base-300 relative flex items-center gap-4 border-t py-4 pr-1 pl-3 transition-colors",
+                active === section.id
+                  ? "text-base-content font-semibold"
+                  : "text-base-content/70 hover:text-base-content",
               )}
             >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "bg-base-content absolute inset-y-2 left-0 w-0.5 rounded-full transition-opacity",
+                  active === section.id ? "opacity-100" : "opacity-0",
+                )}
+              />
               <span className="text-base-content/55 font-mono text-xs">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="flex-1 text-base font-medium">{section.label}</span>
+              <span className="flex-1 text-base">{section.label}</span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
                 fill="none"
-                className="size-5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+                className={cn(
+                  "size-5 transition-all",
+                  active === section.id
+                    ? "translate-x-0 opacity-100"
+                    : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
+                )}
               >
                 <path
                   d="M5 12h14m-6-6 6 6-6 6"

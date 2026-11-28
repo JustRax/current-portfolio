@@ -108,8 +108,10 @@
   }
 }
 
-.tech-stack-marquee {
-  animation: tech-stack-loop 48s linear infinite;
+@layer components {
+  .tech-stack-marquee {
+    animation: tech-stack-loop 48s linear infinite;
+  }
 }
 
 @keyframes nav-drawer-in {
@@ -126,6 +128,13 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* The sticky mobile header disappears on desktop, so anchors need less clearance there. */
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+}
+
 body {
   background-color: var(--color-base-100);
   color: var(--color-base-content);
@@ -133,37 +142,43 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.dithered-surface {
-  position: relative;
-  isolation: isolate;
-}
+/*
+ * Kept in the components layer so utilities such as `fixed` or `absolute` can still
+ * override the default `position: relative` these backgrounds need.
+ */
+@layer components {
+  .dithered-surface {
+    position: relative;
+    isolation: isolate;
+  }
 
-.dithered-surface::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image: radial-gradient(var(--color-base-content) 0.8px, transparent 0.9px);
-  background-size: 6px 6px;
-  content: "";
-  opacity: 0.075;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse at 78% 28%, #000 0, transparent 75%);
-}
+  .dithered-surface::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: radial-gradient(var(--color-base-content) 0.8px, transparent 0.9px);
+    background-size: 6px 6px;
+    content: "";
+    opacity: 0.075;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at 78% 28%, #000 0, transparent 75%);
+  }
 
-.dithered-photo {
-  position: relative;
-  isolation: isolate;
-}
+  .dithered-photo {
+    position: relative;
+    isolation: isolate;
+  }
 
-.dithered-photo::after {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--color-base-content) 0.75px, transparent 0.9px);
-  background-size: 4px 4px;
-  content: "";
-  opacity: 0.24;
-  pointer-events: none;
-  mask-image: linear-gradient(135deg, #000 10%, transparent 95%);
+  .dithered-photo::after {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--color-base-content) 0.75px, transparent 0.9px);
+    background-size: 4px 4px;
+    content: "";
+    opacity: 0.24;
+    pointer-events: none;
+    mask-image: linear-gradient(135deg, #000 10%, transparent 95%);
+  }
 }
 
 /* Visible focus indicators everywhere. */
