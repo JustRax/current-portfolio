@@ -1,0 +1,76 @@
+[
+  {
+    "slug": "levictas",
+    "title": "Levictas",
+    "summary": "Spa management platform developed as our thesis project.",
+    "role": "Project Manager & System Analyst",
+    "layout": "showcase",
+    "image": null,
+    "imageAlt": "Levictas screenshot",
+    "tags": [],
+    "unverifiedTags": [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Blade",
+      "Tailwind CSS",
+      "Alpine.js",
+      "JavaScript",
+      "Vite",
+      "Chart.js"
+    ],
+    "links": {}
+  },
+  {
+    "slug": "daily-sales-tracker",
+    "title": "Daily Sales Tracker",
+    "summary": "Python desktop application for tracking daily sales.",
+    "layout": "grid",
+    "image": null,
+    "imageAlt": "Daily Sales Tracker screenshot",
+    "tags": ["Python"],
+    "unverifiedTags": ["PyQt6", "pandas", "MariaDB", "openpyxl", "ReportLab", "FPDF"],
+    "links": {
+      "repo": "https://github.com/JustRax/AppDev-Project-DailySalesTracker-BSIT22A2"
+    }
+  },
+  {
+    "slug": "aerisense",
+    "title": "Aerisense",
+    "summary": "Arduino-based hardware project.",
+    "layout": "grid",
+    "image": null,
+    "imageAlt": "Aerisense photo",
+    "tags": ["Arduino"],
+    "unverifiedTags": ["C++", "Arduino IDE", "Arduino Uno", "MQ-125 sensor"],
+    "links": {
+      "repo": "https://github.com/JustRax/Aerisense"
+    }
+  },
+  {
+    "slug": "xpense",
+    "title": "XPense",
+    "summary": "Budget monitoring application built with Flutter and Dart.",
+    "layout": "grid",
+    "image": null,
+    "imageAlt": "XPense screenshot",
+    "tags": ["Flutter", "Dart"],
+    "unverifiedTags": ["Firebase", "Firebase Authentication", "Cloud Firestore"],
+    "links": {
+      "live": "https://xpense-flutter-web.web.app"
+    }
+  },
+  {
+    "slug": "acme-dashboard",
+    "title": "Acme Dashboard",
+    "summary": "Dashboard application built with Next.js.",
+    "layout": "grid",
+    "image": null,
+    "imageAlt": "Acme Dashboard screenshot",
+    "tags": ["Next.js"],
+    "unverifiedTags": ["React", "TypeScript", "Tailwind CSS", "NextAuth.js", "PostgreSQL", "Zod"],
+    "links": {
+      "live": "https://nextjs-dashboard-flame-five-em.vercel.app/"
+    }
+  }
+]
