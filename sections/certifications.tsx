@@ -1,7 +1,29 @@
-import { ArrowUpRightIcon } from "@/components/ui/icons";
+import type { ComponentType, SVGProps } from "react";
+import {
+  ArrowUpRightIcon,
+  AwardIcon,
+  CodeIcon,
+  GlobeIcon,
+  NetworkIcon,
+  SparklesIcon,
+} from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
+import { TechIcon } from "@/components/ui/tech-icon";
 import { CertificateViewer } from "@/components/certifications/certificate-viewer";
 import { certificationCategories, certifications } from "@/data/certifications";
+
+const categoryIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
+  web: GlobeIcon,
+  programming: CodeIcon,
+  "systems-networking": NetworkIcon,
+  ai: SparklesIcon,
+};
+
+const issuerIcons: Record<string, string> = {
+  SoloLearn: "/icons/tech/sololearn.svg",
+  Vercel: "/icons/tech/vercel.svg",
+  "Cisco Networking Academy": "/icons/tech/cisco.svg",
+};
 
 export function Certifications() {
   return (
@@ -15,27 +37,43 @@ export function Certifications() {
         {certificationCategories.map((category) => {
           const items = certifications.filter((item) => item.categoryId === category.id);
           if (items.length === 0) return null;
+          const CategoryIcon = categoryIcons[category.id] ?? AwardIcon;
 
           return (
             <div key={category.id}>
-              <h3 className="text-primary mb-4 font-mono text-sm tracking-wide uppercase">
+              <h3 className="text-primary mb-4 flex items-center gap-2 font-mono text-sm tracking-wide uppercase">
+                <CategoryIcon className="size-4" />
                 {category.title}
               </h3>
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((cert) => {
                   const hasDetails = cert.credentialId || cert.verifyUrl || cert.note;
+                  const issuerIcon = issuerIcons[cert.issuer];
                   return (
                     <li
                       key={cert.id}
-                      className="rounded-box border-base-300 bg-base-200/40 border p-5"
+                      className="rounded-box border-base-300 bg-base-200/40 hover:border-primary/40 flex flex-col border p-5 transition-colors"
                     >
                       <p className="font-semibold">{cert.title}</p>
-                      <p className="text-base-content/80 mt-1 text-sm">
-                        {cert.issuer} · {cert.year}
+                      <p className="text-base-content/80 mt-1 flex items-center gap-1.5 text-sm">
+                        {issuerIcon ? (
+                          <TechIcon icon={issuerIcon} size={14} />
+                        ) : (
+                          <AwardIcon aria-hidden="true" className="size-3.5 shrink-0" />
+                        )}
+                        <span>
+                          {cert.issuer} · {cert.year}
+                        </span>
                       </p>
 
                       {cert.image ? (
-                        <CertificateViewer id={cert.id} title={cert.title} image={cert.image} />
+                        <CertificateViewer
+                          id={cert.id}
+                          title={cert.title}
+                          issuer={cert.issuer}
+                          year={cert.year}
+                          image={cert.image}
+                        />
                       ) : null}
 
                       {hasDetails ? (

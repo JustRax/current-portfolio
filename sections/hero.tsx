@@ -10,7 +10,7 @@ export function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="dithered-surface scroll-mt-20 py-12 md:py-20"
+      className="dithered-surface scroll-mt-0 py-12 md:py-20"
     >
       <Container className="grid items-center gap-12 md:grid-cols-[1.15fr_1fr]">
         <div className="animate-fade-up">

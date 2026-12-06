@@ -102,18 +102,6 @@
   animation: fade-up 0.6s ease-out both;
 }
 
-@keyframes tech-stack-loop {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@layer components {
-  .tech-stack-marquee {
-    animation: tech-stack-loop 48s linear infinite;
-  }
-}
-
 @keyframes nav-drawer-in {
   from {
     transform: translateX(-100%);
@@ -123,12 +111,43 @@
   }
 }
 
+/* Reading size from the display settings. Everything is rem-based, so this scales the page. */
+html[data-font-size="compact"] {
+  font-size: 93.75%;
+}
+
+html[data-font-size="large"] {
+  font-size: 112.5%;
+}
+
+/* Scroll reveal used by the shared section wrapper. */
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.reveal[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+@media (scripting: none) {
+  .reveal[data-visible="false"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  /* Clearance for the sticky mobile header; sections sit flush under the anchor. */
   scroll-padding-top: 5rem;
 }
 
-/* The sticky mobile header disappears on desktop, so anchors need less clearance there. */
+/* The sticky mobile header disappears on desktop, so anchors only need breathing room. */
 @media (min-width: 768px) {
   html {
     scroll-padding-top: 1.5rem;
@@ -191,6 +210,43 @@ body {
   background-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
 }
 
+/* Viewfinder-style cursor accent. The native cursor stays visible underneath. */
+.cursor-frame {
+  transform: scale(0.85);
+  transition: transform 0.18s ease;
+}
+
+.cursor-frame[data-active="true"] {
+  transform: scale(1.2) rotate(45deg);
+}
+
+.cursor-bracket {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0.85;
+  transition:
+    width 0.18s ease,
+    height 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.cursor-frame[data-active="true"] .cursor-bracket {
+  width: 7px;
+  height: 7px;
+  opacity: 1;
+}
+
+.cursor-dot {
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.cursor-dot[data-active="true"] {
+  transform: scale(2.2);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -205,8 +261,27 @@ body {
     scroll-behavior: auto !important;
   }
 
-  .tech-stack-marquee {
-    animation: none;
-    transform: none;
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
+}
+
+/* "Reduce motion" from the display settings mirrors the OS preference. */
+html[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="reduced"] .reveal {
+  opacity: 1 !important;
+  transform: none !important;
 }

@@ -1,15 +1,15 @@
 import { Section } from "@/components/ui/section";
-import { TechStackCarousel } from "@/components/ui/tech-stack-carousel";
+import { SkillGrid } from "@/components/ui/skill-grid";
 
 export function Skills() {
   return (
     <Section
       id="skills"
-      eyebrow="Skills"
-      title="Tech stack"
-      description="Languages, frameworks, and tools I've used in coursework and personal projects."
+      eyebrow="Toolkit"
+      title="Skills & tools"
+      description="Languages, frameworks, and tools I've used across coursework and personal projects, grouped by where they fit."
     >
-      <TechStackCarousel />
+      <SkillGrid />
     </Section>
   );
 }

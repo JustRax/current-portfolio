@@ -1,24 +1,16 @@
 "use client";
 
 import { MoonIcon, SunIcon } from "@/components/ui/icons";
-
-const STORAGE_KEY = "theme";
+import { updatePreferences } from "@/lib/preferences";
 
 /**
- * Manual light/dark toggle. The choice is saved in localStorage and read by the inline
- * theme script on the next visit. Icons and the accessible label are switched with CSS
- * (`dark:` variant), so server and client markup always match.
+ * Quick light/dark switch. The full display options live in SettingsMenu.
+ * Icons and labels are switched with CSS (`dark:` variant), so markup stays stable.
  */
 export function ThemeToggle() {
   function toggle() {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Storage can be unavailable (private mode). The theme still changes for this visit.
-    }
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    updatePreferences({ theme: next });
   }
 
   return (

@@ -66,7 +66,7 @@ export const siteConfig = {
   name: "Marjo Catibod",
   title: "Marjo Catibod | My Portfolio",
   description:
-    "Portfolio of Marjo Catibod, a fourth-year BSIT student and aspiring web developer and network engineer open to OJT opportunities.",
+    "Portfolio of Marjo Catibod, a fourth-year BSIT student and aspiring web developer and network engineer.",
   url: resolveSiteUrl(),
   locale: "en_PH",
   email: "marjoguiba029@gmail.com",
@@ -75,7 +75,7 @@ export const siteConfig = {
   socials,
   analytics,
   features: {
-    /** Subtle desktop-only cursor accent. Never active on touch devices or with reduced motion. */
+    /** Viewfinder-style desktop cursor accent. Never active on touch devices or with reduced motion. */
     customCursor: true,
     backToTop: true,
   },

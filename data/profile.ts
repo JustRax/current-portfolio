@@ -4,10 +4,10 @@ export const profile: Profile = {
   name: "Marjo Catibod",
   title: "IT Student | Aspiring Web Developer & Network Engineer",
   tagline:
-    "Fourth-year BSIT student from General Trias, Cavite, looking for an OJT placement where I can contribute to web development and networking work while learning from a team.",
+    "Fourth-year BSIT student from General Trias, Cavite, building web interfaces and hands-on network labs.",
   location: "General Trias, Cavite, Philippines",
   academicStatus: "Fourth-year BSIT student",
-  availability: "Open for OJT Opportunities",
+  availability: "Available for opportunities",
   image: {
     src: "/images/portrait.jpg",
     alt: "Portrait of Marjo Catibod",
@@ -19,15 +19,15 @@ export const profile: Profile = {
     fileName: "catibod_resume.pdf",
   },
   bio: [
-    "I'm a fourth-year BSIT student at National College of Science and Technology, based in General Trias, Cavite. I'm looking for an on-the-job training (OJT) opportunity where I can apply what I've learned and keep growing.",
+    "I'm a fourth-year BSIT student at National College of Science and Technology, based in General Trias, Cavite.",
     "I wrote my first line of code in 2019, and since then I've built web applications for school and personal projects. I enjoy working across the stack, and I'm currently putting more time into Next.js and TypeScript.",
     "On the networking side, I've practiced configuring and troubleshooting networks in Cisco Packet Tracer labs, including VLANs, DHCP, and routing and switching. I also enjoy the coordination side of projects: in our thesis project, Levictas, I served as Project Manager and System Analyst, handling team coordination, system analysis, and documentation.",
     "I'm eager to learn from experienced teams and contribute where I can.",
   ],
   highlights: [
     {
-      title: "OJT-ready",
-      text: "Fourth-year BSIT student at National College of Science and Technology, available for on-the-job training.",
+      title: "Ready to contribute",
+      text: "Fourth-year BSIT student at National College of Science and Technology, open to early-career opportunities.",
     },
     {
       title: "Web development",

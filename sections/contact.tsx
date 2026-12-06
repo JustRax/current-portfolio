@@ -13,15 +13,15 @@ export function Contact() {
       id="contact"
       eyebrow="Contact"
       title="Let's talk"
-      description="I'm looking for an OJT opportunity. If you have a placement, a question, or just want to say hello, send me a message."
+      description="Have a project, a question, or just want to say hello? Send me a message."
     >
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-6">
           <ul className="space-y-4">
             <li className="flex items-start gap-3">
-              <MailIcon className="mt-0.5 size-5 shrink-0 text-primary" />
+              <MailIcon className="text-primary mt-0.5 size-5 shrink-0" />
               <div>
-                <p className="text-sm text-base-content/75">Email</p>
+                <p className="text-base-content/75 text-sm">Email</p>
                 <a href={`mailto:${siteConfig.email}`} className="link break-all">
                   {siteConfig.email}
                 </a>
@@ -29,9 +29,9 @@ export function Contact() {
             </li>
             {messenger ? (
               <li className="flex items-start gap-3">
-                <MessengerIcon className="mt-0.5 size-5 shrink-0 text-primary" />
+                <MessengerIcon className="text-primary mt-0.5 size-5 shrink-0" />
                 <div>
-                  <p className="text-sm text-base-content/75">Messenger</p>
+                  <p className="text-base-content/75 text-sm">Messenger</p>
                   <a
                     href={messenger.href}
                     target="_blank"
@@ -45,9 +45,9 @@ export function Contact() {
               </li>
             ) : null}
             <li className="flex items-start gap-3">
-              <MapPinIcon className="mt-0.5 size-5 shrink-0 text-primary" />
+              <MapPinIcon className="text-primary mt-0.5 size-5 shrink-0" />
               <div>
-                <p className="text-sm text-base-content/75">Location</p>
+                <p className="text-base-content/75 text-sm">Location</p>
                 <p>{profile.location}</p>
               </div>
             </li>
