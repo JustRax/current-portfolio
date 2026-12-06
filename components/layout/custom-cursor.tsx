@@ -20,13 +20,14 @@ export function CustomCursor() {
 
   const dotRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const activeRef = useRef(false);
 
   useEffect(() => {
     if (!enabled) return;
-    const dot = dotRef.current;
-    const frame = frameRef.current;
-    if (!dot || !frame) return;
+    const dot = dotRef.current?.querySelector<HTMLElement>(".cursor-dot");
+    const frame = frameRef.current?.querySelector<HTMLElement>(".cursor-frame");
+    const dotWrap = dotRef.current;
+    const frameWrap = frameRef.current;
+    if (!dot || !frame || !dotWrap || !frameWrap) return;
 
     let targetX = -100;
     let targetY = -100;
@@ -35,31 +36,36 @@ export function CustomCursor() {
     let frameId = 0;
 
     function setActive(active: boolean) {
-      if (active === activeRef.current) return;
-      activeRef.current = active;
-      frame?.setAttribute("data-active", String(active));
-      dot?.setAttribute("data-active", String(active));
+      const value = String(active);
+      // Compare against the DOM, not a ref: React can re-render these nodes and clear
+      // an attribute we set outside its control, which previously left the state stuck.
+      if (frame!.getAttribute("data-active") !== value) {
+        frame!.setAttribute("data-active", value);
+      }
+      if (dot!.getAttribute("data-active") !== value) {
+        dot!.setAttribute("data-active", value);
+      }
     }
 
     function onMove(event: PointerEvent) {
       targetX = event.clientX;
       targetY = event.clientY;
-      dot!.style.transform = `translate3d(${targetX - 3}px, ${targetY - 3}px, 0)`;
-      dot!.style.opacity = "1";
-      frame!.style.opacity = "1";
+      dotWrap!.style.transform = `translate3d(${targetX - 3}px, ${targetY - 3}px, 0)`;
+      dotWrap!.style.opacity = "1";
+      frameWrap!.style.opacity = "1";
       setActive(event.target instanceof Element && event.target.closest(INTERACTIVE) !== null);
     }
 
     function onLeave() {
-      dot!.style.opacity = "0";
-      frame!.style.opacity = "0";
+      dotWrap!.style.opacity = "0";
+      frameWrap!.style.opacity = "0";
       setActive(false);
     }
 
     function tick() {
       x += (targetX - x) * 0.2;
       y += (targetY - y) * 0.2;
-      frame!.style.transform = `translate3d(${x - 20}px, ${y - 20}px, 0)`;
+      frameWrap!.style.transform = `translate3d(${x - 20}px, ${y - 20}px, 0)`;
       frameId = requestAnimationFrame(tick);
     }
 
@@ -83,14 +89,16 @@ export function CustomCursor() {
         aria-hidden="true"
         className="custom-cursor pointer-events-none fixed top-0 left-0 z-[60] opacity-0"
       >
-        <span data-active="false" className="cursor-dot bg-primary block size-1.5 rounded-full" />
+        {/* data-active is written directly by the pointer loop, so React re-renders
+            (theme or settings changes) cannot reset it mid-hover. */}
+        <span className="cursor-dot bg-primary block size-1.5 rounded-full" />
       </div>
       <div
         ref={frameRef}
         aria-hidden="true"
         className="custom-cursor pointer-events-none fixed top-0 left-0 z-[60] size-10 opacity-0"
       >
-        <div data-active="false" className="cursor-frame relative size-10">
+        <div className="cursor-frame relative size-10">
           <span className="cursor-bracket border-primary top-0 left-0 border-t border-l" />
           <span className="cursor-bracket border-primary top-0 right-0 border-t border-r" />
           <span className="cursor-bracket border-primary bottom-0 left-0 border-b border-l" />

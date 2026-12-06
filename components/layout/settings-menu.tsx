@@ -53,7 +53,7 @@ export function SettingsMenu() {
         <SettingsIcon className="size-4" />
         <span>Display</span>
       </summary>
-      <div className="border-base-300 bg-base-100 rounded-box mb-2 w-64 border p-4 shadow-xl">
+      <div className="border-base-300 bg-base-100 rounded-box mb-2 max-h-[min(70dvh,26rem)] w-64 overflow-y-auto border p-4 shadow-xl">
         <p className="text-sm font-semibold">Display settings</p>
         <p className="text-base-content/65 mt-1 text-xs">
           Adjust how the portfolio reads. Your choices are saved on this device.

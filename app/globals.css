@@ -217,7 +217,7 @@ body {
 }
 
 .cursor-frame[data-active="true"] {
-  transform: scale(1.2) rotate(45deg);
+  transform: scale(1.15);
 }
 
 .cursor-bracket {

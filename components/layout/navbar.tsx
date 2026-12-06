@@ -206,7 +206,14 @@ export function Navbar() {
             </span>
             {siteConfig.name}
           </a>
-          <div className="flex items-center gap-1">
+          <div
+            className={cn(
+              "flex items-center gap-1 transition-opacity",
+              // The drawer has its own close button; hide the header controls so a second
+              // "X" does not show through the dimmed overlay.
+              open && "invisible",
+            )}
+          >
             <ThemeToggle />
             <button
               ref={menuButtonRef}

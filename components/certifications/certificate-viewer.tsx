@@ -66,7 +66,8 @@ export function CertificateViewer({
           </button>
         </div>
 
-        <div className="bg-base-200 relative h-[min(70dvh,42rem)] w-full">
+        {/* Hug the certificate on phones; use a taller fixed stage from sm upward. */}
+        <div className="bg-base-200 relative aspect-[4/3] max-h-[70dvh] w-full sm:aspect-auto sm:h-[min(70dvh,42rem)]">
           <Image
             src={image}
             alt={`${title} certificate from ${issuer}`}
