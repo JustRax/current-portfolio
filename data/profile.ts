@@ -15,8 +15,8 @@ export const profile: Profile = {
   },
   // Place the existing catibod_resume.pdf at public/documents/catibod_resume.pdf.
   resume: {
-    href: "/documents/catibod_resume.pdf",
-    fileName: "catibod_resume.pdf",
+    href: "/documentsMarjo_Catibod_CV.pdf",
+    fileName: "Marjo_Catibod_CV.pdf",
   },
   bio: [
     "I'm a fourth-year BSIT student at National College of Science and Technology, based in General Trias, Cavite.",
