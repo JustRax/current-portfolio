@@ -1,5 +1,12 @@
 import type { ComponentType, SVGProps } from "react";
-import { CpuIcon, LayersIcon, LayoutIcon, ServerIcon, WrenchIcon } from "@/components/ui/icons";
+import {
+  CpuIcon,
+  LayersIcon,
+  LayoutIcon,
+  ServerIcon,
+  SparklesIcon,
+  WrenchIcon,
+} from "@/components/ui/icons";
 import { TechIcon } from "@/components/ui/tech-icon";
 import { skillCategories } from "@/data/skills";
 
@@ -8,6 +15,7 @@ const categoryIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   backend: ServerIcon,
   fullstack: LayersIcon,
   tools: WrenchIcon,
+  ai: SparklesIcon,
   other: CpuIcon,
 };
 

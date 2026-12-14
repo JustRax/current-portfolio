@@ -54,6 +54,19 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    id: "ai",
+    title: "AI-Assisted Coding",
+    skills: [
+      { name: "Claude", icon: "/icons/tech/claude.svg" },
+      { name: "ChatGPT", icon: "/icons/tech/openai.svg" },
+      { name: "DeepSeek", icon: "/icons/tech/deepseek.svg" },
+      { name: "Gemini", icon: "/icons/tech/googlegemini.svg" },
+      { name: "Antigravity CLI", icon: "/icons/tech/antigravity.svg" },
+      { name: "GitHub Copilot (VS Code)", icon: "/icons/tech/githubcopilot.svg" },
+      { name: "Freebuff", icon: "/icons/tech/freebuff.svg" },
+    ],
+  },
+  {
     id: "other",
     title: "Other Languages / Embedded",
     skills: [
